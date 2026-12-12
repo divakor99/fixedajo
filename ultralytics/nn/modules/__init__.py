@@ -18,8 +18,6 @@ Examples:
 """
 
 from .block import (
-    BiFPN,
-    DCNv3Fast,
     C1,
     C2,
     C2PSA,
@@ -36,6 +34,7 @@ from .block import (
     AConv,
     ADown,
     Attention,
+    BiFPN,
     BNContrastiveHead,
     Bottleneck,
     BottleneckCSP,
@@ -49,6 +48,9 @@ from .block import (
     CBFuse,
     CBLinear,
     ContrastiveHead,
+    DCNv3Fast,
+    DySnakeConv,
+    DySnakeRes,
     GhostBottleneck,
     HGBlock,
     HGStem,
@@ -61,17 +63,15 @@ from .block import (
     ResNetLayer,
     SCDown,
     TorchVision,
-    DySnakeConv,
-    DySnakeRes
 )
 from .conv import (
     CBAM,
-    DCNv3,
     ChannelAttention,
     Concat,
     Conv,
     Conv2,
     ConvTranspose,
+    DCNv3,
     DWConv,
     DWConvTranspose2d,
     Focus,
@@ -199,6 +199,5 @@ __all__ = (
     "YOLOESegment",
     "YOLOESegment26",
     "v10Detect",
-    "DySnakeConv"
-    "DySnakeRes"
+    ("DySnakeConvDySnakeRes"),
 )
