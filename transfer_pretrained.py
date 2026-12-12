@@ -4,12 +4,13 @@ Ultralytics' ``model.load()`` matches state-dict keys by exact index, so inserti
 a module (e.g. DySnakeRes in the backbone) shifts every later ``model.<i>.*`` key
 and silently drops most of the pretrained weights. This script aligns the two
 module lists by type with difflib and remaps the keys before loading, so only the
-genuinely new modules stay randomly initialised.
+genuinely new modules stay randomly initialized.
 
 Usage:
     python transfer_pretrained.py --yaml ultralytics/cfg/models/26/yolo26-p2-snake-dcn.yaml \
                                   --weights yolo26n.pt --out runs/init-snake-dcn.pt
 """
+
 from __future__ import annotations
 
 import argparse
@@ -22,7 +23,7 @@ import torch
 # Make the local package importable when running from the repo root.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ultralytics import YOLO  # noqa: E402
+from ultralytics import YOLO
 
 
 def _signature(module) -> tuple:
@@ -67,15 +68,17 @@ def transfer(yaml_path: str, weights: str, out: str | None = None) -> tuple[int,
 
     missing, unexpected = new.load_state_dict(new_sd, strict=False)
     total = len(new_sd)
-    print(f"{Path(yaml_path).name}: mapped {len(mapping)} modules, "
-          f"loaded {loaded}/{total} tensors, "
-          f"missing={len(missing)}, unexpected={len(unexpected)}")
+    print(
+        f"{Path(yaml_path).name}: mapped {len(mapping)} modules, "
+        f"loaded {loaded}/{total} tensors, "
+        f"missing={len(missing)}, unexpected={len(unexpected)}"
+    )
 
     if out:
         Path(out).parent.mkdir(parents=True, exist_ok=True)
         ckpt["model"] = new
         torch.save(ckpt, out)
-        print(f"saved initialised model to {out}")
+        print(f"saved initialized model to {out}")
     return loaded, total
 
 
@@ -83,6 +86,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--yaml", required=True)
     ap.add_argument("--weights", default="yolo26n.pt")
-    ap.add_argument("--out", default=None, help="optional .pt to save the initialised model")
+    ap.add_argument("--out", default=None, help="optional .pt to save the initialized model")
     a = ap.parse_args()
     transfer(a.yaml, a.weights, a.out)
