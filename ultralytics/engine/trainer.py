@@ -896,6 +896,9 @@ class BaseTrainer:
             LOGGER.info(f"\nValidating {model}...")
             self.validator.args.plots = self.args.plots
             self.validator.args.compile = False  # disable final val compile as too slow
+            # final val builds a fresh AutoBackend from the .pt file: drop the autocast fp16 flag left over from
+            # training, otherwise the backend halves the model and fp32-only ops (e.g. DCNv3Fast) fail in warmup.
+            self.validator.args.quantize = None
             self.metrics = self.validator(model=model)
             self.metrics.pop("fitness", None)
             self.epoch += 1  # log best metrics at step epochs+1, not overwriting last epoch

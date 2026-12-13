@@ -704,13 +704,12 @@ class SimAM(nn.Module):
         """
         b, c, h, w = x.shape
         n = h * w - 1  # number of spatial elements minus 1
-        # Per-channel mean subtracted squared deviation
+        # Squared deviation of each neuron from the per-channel mean
         d = (x - x.mean(dim=[2, 3], keepdim=True)).pow(2)
         # Per-channel spatial variance estimate
         v = d.sum(dim=[2, 3], keepdim=True) / n
-        # Inverse energy: high where local variance is high (anomaly = defect)
-        E_inv = 1.0 / (4.0 * (v + self.e_lambda))
-        return x * torch.sigmoid(E_inv)
+        # Neuron-wise energy attention: low energy (outlier / defect) -> high weight
+        return x * torch.sigmoid(d / (4.0 * (v + self.e_lambda)) + 0.5)
 
 
 class DCNv3(nn.Module):

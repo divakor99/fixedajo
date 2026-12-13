@@ -5,7 +5,7 @@ os.environ['KMP_DUPLICATE_LIB_OK'] = 'True'
 
 from ultralytics import YOLO
 
-CFG = r"FF:\projects-20260803T230408Z-1-001 - Copy - Copy\new\ultralytics\cfg\models\26\yolo26-p2-snake-dcn.yaml"  # scale letter (n/s/m) in the filename
+CFG = r"F:\projects-20260803T230408Z-1-001 - Copy - Copy\new\ultralytics\cfg\models\26\yolo26-p2-snake-dcn.yaml"  # scale letter (n/s/m) in the filename
 WEIGHTS = r"F:\projects-20260803T230408Z-1-001 - Copy - Copy\new\best.pt"   # must be the SAME scale as the yaml
 RUNS = r"F:\projects-20260803T230408Z-1-001 - Copy - Copy\new\runs\detect"
 RUN_NAME = "train-p2_dcn-640"
